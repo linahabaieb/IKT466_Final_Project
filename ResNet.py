@@ -247,7 +247,7 @@ if __name__ == "__main__":
 
         current_epoch = 0
 
-        total_epochs = 5
+        total_epochs = 20
 
         best_loss = float('inf')
 
@@ -324,16 +324,14 @@ if __name__ == "__main__":
     top_20_labels = sorted(top_20_classes_new_ids)
 
     mask = np.isin(y_true,list(top_20_classes_new_ids))
-    y_true_masked = y_true[mask]
-    y_pred_masked =  y_pred[mask]
-    class_names_mask = np.isin(np.arange(len(class_names)), y_true_masked)
-    top_20_class_names = np.array(class_names)[class_names_mask]
+    y_true_top20 = y_true[mask]
+    y_pred_top20 =  y_pred[mask]
 
     if mask.any():
         print("=============================")
-        print("Top 20 Validation accuracy:", accuracy_score(y_true_masked, y_pred_masked))
-        print("Top 20 Validation F1:", f1_score(y_true_masked, y_pred_masked, average="macro", labels=top_20_labels, zero_division=0))
-        print("Top 20 Validation Recall:", recall_score(y_true_masked, y_pred_masked, average="macro",labels=top_20_labels, zero_division=0))
+        print("Top 20 Validation accuracy:", accuracy_score(y_true_top20, y_pred_top20))
+        print("Top 20 Validation F1:", f1_score(y_true_top20, y_pred_top20, average="macro", labels=top_20_labels, zero_division=0))
+        print("Top 20 Validation Recall:", recall_score(y_true_top20, y_pred_top20, average="macro",labels=top_20_labels, zero_division=0))
     else:
         print("No class in the top 20 was in the validation examples. R.I.P")
     print("=============================")
@@ -398,20 +396,27 @@ if __name__ == "__main__":
     plt.tight_layout()
     plt.savefig(f"grad_cam_net34{top_20}{skip}{weighted}_{timestamp}.png", dpi=300, bbox_inches="tight")
     plt.show()
-    
-    
+
+    # MATRIX
+    num_top_20_label = len(set(y_true_top20))
+    matrix_fig, ax = plt.subplots(figsize=(max(10, num_top_20_label * 0.6), max(8, num_top_20_label * 0.5)))
+    cm_labels = sorted(top_20_classes_new_ids)
+    other = num_classes  # Label for all other classes
+
+    y_pred_plot = np.where(np.isin(y_pred_top20, cm_labels), y_pred_top20, other)
+    plot_labels = cm_labels + [other]
+    display_names = [class_names[i] for i in cm_labels] + ["Other"]
+
     cm = confusion_matrix(
-        y_true_masked,
-        y_pred_masked,
-        labels=list(set(y_true_masked)),
+        y_true_top20,
+        y_pred_plot,
+        labels=plot_labels,
         normalize="true",
     )
-    num_top_20_label = len(set(y_true_masked))
-    matrix_fig, ax = plt.subplots(figsize=(max(10, num_top_20_label * 0.6), max(8, num_top_20_label * 0.5)))
 
     disp = ConfusionMatrixDisplay(
         confusion_matrix=cm,
-        display_labels=top_20_class_names,
+        display_labels=display_names,
     )
     disp.plot(
         ax=ax,

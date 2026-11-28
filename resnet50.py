@@ -148,7 +148,7 @@ class ResNet(nn.Module):
         final_channels = 512*self.expansion
 
         self.input_shortcut = nn.Sequential(
-            nn.Conv2d(image_channels, final_channels, kernel_size=1, stride=32, padding=0, bias=False),
+            nn.Conv2d(image_channels, final_channels, kernel_size=33, stride=32, padding=16, bias=False),
             nn.BatchNorm2d(final_channels),
         )
 
@@ -234,7 +234,7 @@ def train(model, time_stamp, train_dataloader, test_dataloader, device, loss_fun
 
     current_epoch = 0
 
-    total_epochs = 5
+    total_epochs = 20
 
     best_loss = float('inf')
 
@@ -277,7 +277,8 @@ if __name__ == "__main__":
     # MODEL
     net50 = ResNet50(num_classes).to(device)
     learning_rate = 0.001
-
+    loss_over_time = []
+    loss_timestamp = []
     # TRAINING
     if args.train == True:
         train_label_counts = torch.bincount(
@@ -335,16 +336,16 @@ if __name__ == "__main__":
     }
     
     mask = np.isin(y_true,list(top_20_classes_new_ids))
-    y_true_masked = y_true[mask]
-    y_pred_masked =  y_pred[mask]
-    top_20_labels = sorted(y_true_masked)
-    class_names_mask = np.isin(np.array(len(class_names)),y_true_masked)
+    y_true_top20 = y_true[mask]
+    y_pred_top20 =  y_pred[mask]
+    top_20_labels = sorted(y_true_top20)
+    class_names_mask = np.isin(np.array(len(class_names)),y_true_top20)
 
     if mask.any():
         print("=============================")
-        print("Top 20 Validation accuracy:", accuracy_score(y_true_masked, y_pred_masked))
-        print("Top 20 Validation F1:", f1_score(y_true_masked, y_pred_masked, average="macro", labels=top_20_labels, zero_division=0))
-        print("Top 20 Validation Recall:", recall_score(y_true_masked, y_pred_masked, average="macro",labels=top_20_labels, zero_division=0))
+        print("Top 20 Validation accuracy:", accuracy_score(y_true_top20, y_pred_top20))
+        print("Top 20 Validation F1:", f1_score(y_true_top20, y_pred_top20, average="macro", labels=top_20_labels, zero_division=0))
+        print("Top 20 Validation Recall:", recall_score(y_true_top20, y_pred_top20, average="macro",labels=top_20_labels, zero_division=0))
     else:
         print("No class in the top 20 was in the validation examples. R.I.P")
     print("=============================")
@@ -412,19 +413,26 @@ if __name__ == "__main__":
     plt.savefig(f"grad_cam_net50{top_20}{skip}{weighted}_{timestamp}.png", dpi=300, bbox_inches="tight")
     plt.show()
 
+    # MATRIX
+    num_top_20_label = len(set(y_true_top20))
+    matrix_fig, ax = plt.subplots(figsize=(max(10, num_top_20_label * 0.6), max(8, num_top_20_label * 0.5)))
+    cm_labels = sorted(top_20_classes_new_ids)
+    other = num_classes  # Label for all other classes
+
+    y_pred_plot = np.where(np.isin(y_pred_top20, cm_labels), y_pred_top20, other)
+    plot_labels = cm_labels + [other]
+    display_names = [class_names[i] for i in cm_labels] + ["Other"]
+
     cm = confusion_matrix(
-        y_true_masked,
-        y_pred_masked,
-        labels=list(set(y_true_masked)),
+        y_true_top20,
+        y_pred_plot,
+        labels=plot_labels,
         normalize="true",
     )
-    num_top_20_label = len(set(y_true_masked))
-    fig, ax = plt.subplots(figsize=(max(10, num_top_20_label * 0.6), max(8, num_top_20_label * 0.5)))
 
-    top_20_class_names = np.array(len(class_names))[class_names_mask]
     disp = ConfusionMatrixDisplay(
         confusion_matrix=cm,
-        display_labels=top_20_class_names,
+        display_labels=display_names,
     )
     disp.plot(
         ax=ax,
@@ -435,7 +443,7 @@ if __name__ == "__main__":
     )
     ax.set_title("ResNet 50 confusion matrix")
     plt.savefig(f"top_20_matrix_net50{top_20}{skip}{weighted}_{timestamp}.png", dpi=300, bbox_inches="tight")
-    fig.tight_layout()
+    matrix_fig.tight_layout()
     plt.show()
 
     loss_fig, loss_ax = plt.subplots(figsize=(6,3))
