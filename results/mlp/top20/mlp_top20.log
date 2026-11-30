@@ -1,0 +1,737 @@
+Using: cuda
+EPOCH: 0
+We are skipping
+We are skipping
+  batch 2 loss: 3.0401711463928223
+We are skipping
+We are skipping
+  batch 4 loss: 2.910892963409424
+We are skipping
+We are skipping
+  batch 6 loss: 2.8631250858306885
+We are skipping
+We are skipping
+  batch 8 loss: 2.735710024833679
+We are skipping
+We are skipping
+  batch 10 loss: 2.697372794151306
+We are skipping
+We are skipping
+  batch 12 loss: 2.5694180727005005
+We are skipping
+We are skipping
+  batch 14 loss: 2.5174020528793335
+We are skipping
+We are skipping
+  batch 16 loss: 2.3670471906661987
+We are skipping
+We are skipping
+  batch 18 loss: 2.2577390670776367
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+Epoch 0: test loss 3.1068
+EPOCH: 1
+We are skipping
+We are skipping
+  batch 2 loss: 1.9620888233184814
+We are skipping
+We are skipping
+  batch 4 loss: 1.7641228437423706
+We are skipping
+We are skipping
+  batch 6 loss: 1.9616976976394653
+We are skipping
+We are skipping
+  batch 8 loss: 1.626625657081604
+We are skipping
+We are skipping
+  batch 10 loss: 1.7348331809043884
+We are skipping
+We are skipping
+  batch 12 loss: 1.7193596363067627
+We are skipping
+We are skipping
+  batch 14 loss: 1.6477867364883423
+We are skipping
+We are skipping
+  batch 16 loss: 1.63280588388443
+We are skipping
+We are skipping
+  batch 18 loss: 1.723953127861023
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+Epoch 1: test loss 2.7209
+EPOCH: 2
+We are skipping
+We are skipping
+  batch 2 loss: 1.2613993883132935
+We are skipping
+We are skipping
+  batch 4 loss: 1.3979032635688782
+We are skipping
+We are skipping
+  batch 6 loss: 1.3723658919334412
+We are skipping
+We are skipping
+  batch 8 loss: 1.342535138130188
+We are skipping
+We are skipping
+  batch 10 loss: 1.302741825580597
+We are skipping
+We are skipping
+  batch 12 loss: 1.270601511001587
+We are skipping
+We are skipping
+  batch 14 loss: 1.3563801050186157
+We are skipping
+We are skipping
+  batch 16 loss: 1.2025717496871948
+We are skipping
+We are skipping
+  batch 18 loss: 1.1084110736846924
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+Epoch 2: test loss 2.4376
+EPOCH: 3
+We are skipping
+We are skipping
+  batch 2 loss: 1.0431202054023743
+We are skipping
+We are skipping
+  batch 4 loss: 1.333567500114441
+We are skipping
+We are skipping
+  batch 6 loss: 0.9487438797950745
+We are skipping
+We are skipping
+  batch 8 loss: 1.1259762048721313
+We are skipping
+We are skipping
+  batch 10 loss: 0.9152142405509949
+We are skipping
+We are skipping
+  batch 12 loss: 1.0629864633083344
+We are skipping
+We are skipping
+  batch 14 loss: 1.0361026227474213
+We are skipping
+We are skipping
+  batch 16 loss: 1.0136324167251587
+We are skipping
+We are skipping
+  batch 18 loss: 1.1081460118293762
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+Epoch 3: test loss 1.6069
+EPOCH: 4
+We are skipping
+We are skipping
+  batch 2 loss: 1.0185675024986267
+We are skipping
+We are skipping
+  batch 4 loss: 1.1187520921230316
+We are skipping
+We are skipping
+  batch 6 loss: 0.71186363697052
+We are skipping
+We are skipping
+  batch 8 loss: 0.9660875201225281
+We are skipping
+We are skipping
+  batch 10 loss: 0.8068547248840332
+We are skipping
+We are skipping
+  batch 12 loss: 1.0360187292099
+We are skipping
+We are skipping
+  batch 14 loss: 0.9583180546760559
+We are skipping
+We are skipping
+  batch 16 loss: 0.8003858923912048
+We are skipping
+We are skipping
+  batch 18 loss: 0.8877945840358734
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+Epoch 4: test loss 1.2402
+EPOCH: 5
+We are skipping
+We are skipping
+  batch 2 loss: 0.8143893778324127
+We are skipping
+We are skipping
+  batch 4 loss: 0.7458042502403259
+We are skipping
+We are skipping
+  batch 6 loss: 0.9513719081878662
+We are skipping
+We are skipping
+  batch 8 loss: 0.6989070177078247
+We are skipping
+We are skipping
+  batch 10 loss: 0.7940860092639923
+We are skipping
+We are skipping
+  batch 12 loss: 0.6886694133281708
+We are skipping
+We are skipping
+  batch 14 loss: 0.6892080903053284
+We are skipping
+We are skipping
+  batch 16 loss: 0.6318985521793365
+We are skipping
+We are skipping
+  batch 18 loss: 0.7209844887256622
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+Epoch 5: test loss 1.6895
+EPOCH: 6
+We are skipping
+We are skipping
+  batch 2 loss: 0.5047013759613037
+We are skipping
+We are skipping
+  batch 4 loss: 0.5200378894805908
+We are skipping
+We are skipping
+  batch 6 loss: 0.8795271813869476
+We are skipping
+We are skipping
+  batch 8 loss: 0.6278059780597687
+We are skipping
+We are skipping
+  batch 10 loss: 0.5711279064416885
+We are skipping
+We are skipping
+  batch 12 loss: 0.6476254165172577
+We are skipping
+We are skipping
+  batch 14 loss: 0.5844621807336807
+We are skipping
+We are skipping
+  batch 16 loss: 0.6464010179042816
+We are skipping
+We are skipping
+  batch 18 loss: 0.6062260270118713
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+Epoch 6: test loss 1.6929
+EPOCH: 7
+We are skipping
+We are skipping
+  batch 2 loss: 0.5848629027605057
+We are skipping
+We are skipping
+  batch 4 loss: 0.5563827455043793
+We are skipping
+We are skipping
+  batch 6 loss: 0.5551423132419586
+We are skipping
+We are skipping
+  batch 8 loss: 0.5818250477313995
+We are skipping
+We are skipping
+  batch 10 loss: 0.5195478647947311
+We are skipping
+We are skipping
+  batch 12 loss: 0.6324940025806427
+We are skipping
+We are skipping
+  batch 14 loss: 0.5968180298805237
+We are skipping
+We are skipping
+  batch 16 loss: 0.5687181204557419
+We are skipping
+We are skipping
+  batch 18 loss: 0.5052138268947601
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+Epoch 7: test loss 1.6227
+EPOCH: 8
+We are skipping
+We are skipping
+  batch 2 loss: 0.5629866272211075
+We are skipping
+We are skipping
+  batch 4 loss: 0.4423001855611801
+We are skipping
+We are skipping
+  batch 6 loss: 0.5935153365135193
+We are skipping
+We are skipping
+  batch 8 loss: 0.5224388241767883
+We are skipping
+We are skipping
+  batch 10 loss: 0.483024999499321
+We are skipping
+We are skipping
+  batch 12 loss: 0.5918942987918854
+We are skipping
+We are skipping
+  batch 14 loss: 0.4845000058412552
+We are skipping
+We are skipping
+  batch 16 loss: 0.4627031534910202
+We are skipping
+We are skipping
+  batch 18 loss: 0.47605912387371063
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+Epoch 8: test loss 1.4290
+EPOCH: 9
+We are skipping
+We are skipping
+  batch 2 loss: 0.3516129404306412
+We are skipping
+We are skipping
+  batch 4 loss: 0.4207191467285156
+We are skipping
+We are skipping
+  batch 6 loss: 0.37952403724193573
+We are skipping
+We are skipping
+  batch 8 loss: 0.30431273579597473
+We are skipping
+We are skipping
+  batch 10 loss: 0.3717302531003952
+We are skipping
+We are skipping
+  batch 12 loss: 0.31111109256744385
+We are skipping
+We are skipping
+  batch 14 loss: 0.39141668379306793
+We are skipping
+We are skipping
+  batch 16 loss: 0.39188529551029205
+We are skipping
+We are skipping
+  batch 18 loss: 0.3515681177377701
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+Epoch 9: test loss 1.2789
+EPOCH: 10
+We are skipping
+We are skipping
+  batch 2 loss: 0.3184310644865036
+We are skipping
+We are skipping
+  batch 4 loss: 0.32732778787612915
+We are skipping
+We are skipping
+  batch 6 loss: 0.2759464383125305
+We are skipping
+We are skipping
+  batch 8 loss: 0.41237372159957886
+We are skipping
+We are skipping
+  batch 10 loss: 0.3511925935745239
+We are skipping
+We are skipping
+  batch 12 loss: 0.2889232039451599
+We are skipping
+We are skipping
+  batch 14 loss: 0.18232636898756027
+We are skipping
+We are skipping
+  batch 16 loss: 0.42293769121170044
+We are skipping
+We are skipping
+  batch 18 loss: 0.2770210728049278
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+Epoch 10: test loss 1.0750
+EPOCH: 11
+We are skipping
+We are skipping
+  batch 2 loss: 0.14095521345734596
+We are skipping
+We are skipping
+  batch 4 loss: 0.22291895747184753
+We are skipping
+We are skipping
+  batch 6 loss: 0.2117483764886856
+We are skipping
+We are skipping
+  batch 8 loss: 0.19610808789730072
+We are skipping
+We are skipping
+  batch 10 loss: 0.17528293281793594
+We are skipping
+We are skipping
+  batch 12 loss: 0.2236412763595581
+We are skipping
+We are skipping
+  batch 14 loss: 0.15970082953572273
+We are skipping
+We are skipping
+  batch 16 loss: 0.16597916185855865
+We are skipping
+We are skipping
+  batch 18 loss: 0.20135687291622162
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+Epoch 11: test loss 1.2645
+EPOCH: 12
+We are skipping
+We are skipping
+  batch 2 loss: 0.17959794402122498
+We are skipping
+We are skipping
+  batch 4 loss: 0.2933964356780052
+We are skipping
+We are skipping
+  batch 6 loss: 0.07345475256443024
+We are skipping
+We are skipping
+  batch 8 loss: 0.2344975769519806
+We are skipping
+We are skipping
+  batch 10 loss: 0.12991710007190704
+We are skipping
+We are skipping
+  batch 12 loss: 0.12413638457655907
+We are skipping
+We are skipping
+  batch 14 loss: 0.1304067298769951
+We are skipping
+We are skipping
+  batch 16 loss: 0.23873603343963623
+We are skipping
+We are skipping
+  batch 18 loss: 0.229132778942585
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+Epoch 12: test loss 1.2116
+EPOCH: 13
+We are skipping
+We are skipping
+  batch 2 loss: 0.18788519501686096
+We are skipping
+We are skipping
+  batch 4 loss: 0.11169466003775597
+We are skipping
+We are skipping
+  batch 6 loss: 0.22445708513259888
+We are skipping
+We are skipping
+  batch 8 loss: 0.09428165480494499
+We are skipping
+We are skipping
+  batch 10 loss: 0.11023129150271416
+We are skipping
+We are skipping
+  batch 12 loss: 0.20154614001512527
+We are skipping
+We are skipping
+  batch 14 loss: 0.10786210373044014
+We are skipping
+We are skipping
+  batch 16 loss: 0.19237125664949417
+We are skipping
+We are skipping
+  batch 18 loss: 0.1412646844983101
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+Epoch 13: test loss 1.5165
+EPOCH: 14
+We are skipping
+We are skipping
+  batch 2 loss: 0.12680578604340553
+We are skipping
+We are skipping
+  batch 4 loss: 0.06583192199468613
+We are skipping
+We are skipping
+  batch 6 loss: 0.13949237018823624
+We are skipping
+We are skipping
+  batch 8 loss: 0.0864530149847269
+We are skipping
+We are skipping
+  batch 10 loss: 0.09920510649681091
+We are skipping
+We are skipping
+  batch 12 loss: 0.13834363222122192
+We are skipping
+We are skipping
+  batch 14 loss: 0.16102732717990875
+We are skipping
+We are skipping
+  batch 16 loss: 0.12519423104822636
+We are skipping
+We are skipping
+  batch 18 loss: 0.19294584542512894
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+Epoch 14: test loss 1.3313
+EPOCH: 15
+We are skipping
+We are skipping
+  batch 2 loss: 0.13018297404050827
+We are skipping
+We are skipping
+  batch 4 loss: 0.15758443996310234
+We are skipping
+We are skipping
+  batch 6 loss: 0.27201955765485764
+We are skipping
+We are skipping
+  batch 8 loss: 0.10157456248998642
+We are skipping
+We are skipping
+  batch 10 loss: 0.21381156146526337
+We are skipping
+We are skipping
+  batch 12 loss: 0.19055450707674026
+We are skipping
+We are skipping
+  batch 14 loss: 0.1395581029355526
+We are skipping
+We are skipping
+  batch 16 loss: 0.19557085633277893
+We are skipping
+We are skipping
+  batch 18 loss: 0.12768328934907913
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+Epoch 15: test loss 1.5351
+EPOCH: 16
+We are skipping
+We are skipping
+  batch 2 loss: 0.22128137946128845
+We are skipping
+We are skipping
+  batch 4 loss: 0.22358427941799164
+We are skipping
+We are skipping
+  batch 6 loss: 0.31252656877040863
+We are skipping
+We are skipping
+  batch 8 loss: 0.1071205697953701
+We are skipping
+We are skipping
+  batch 10 loss: 0.23165008425712585
+We are skipping
+We are skipping
+  batch 12 loss: 0.1597495600581169
+We are skipping
+We are skipping
+  batch 14 loss: 0.24658193439245224
+We are skipping
+We are skipping
+  batch 16 loss: 0.22898197174072266
+We are skipping
+We are skipping
+  batch 18 loss: 0.07746600545942783
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+Epoch 16: test loss 1.1750
+EPOCH: 17
+We are skipping
+We are skipping
+  batch 2 loss: 0.1654651239514351
+We are skipping
+We are skipping
+  batch 4 loss: 0.20565347373485565
+We are skipping
+We are skipping
+  batch 6 loss: 0.24680499732494354
+We are skipping
+We are skipping
+  batch 8 loss: 0.31876614689826965
+We are skipping
+We are skipping
+  batch 10 loss: 0.12490047514438629
+We are skipping
+We are skipping
+  batch 12 loss: 0.18442604690790176
+We are skipping
+We are skipping
+  batch 14 loss: 0.11249900609254837
+We are skipping
+We are skipping
+  batch 16 loss: 0.12424519285559654
+We are skipping
+We are skipping
+  batch 18 loss: 0.08217287063598633
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+Epoch 17: test loss 1.1684
+EPOCH: 18
+We are skipping
+We are skipping
+  batch 2 loss: 0.0625335332006216
+We are skipping
+We are skipping
+  batch 4 loss: 0.10772483982145786
+We are skipping
+We are skipping
+  batch 6 loss: 0.18627042323350906
+We are skipping
+We are skipping
+  batch 8 loss: 0.10652464628219604
+We are skipping
+We are skipping
+  batch 10 loss: 0.14510255679488182
+We are skipping
+We are skipping
+  batch 12 loss: 0.06443407014012337
+We are skipping
+We are skipping
+  batch 14 loss: 0.0975969210267067
+We are skipping
+We are skipping
+  batch 16 loss: 0.0469434205442667
+We are skipping
+We are skipping
+  batch 18 loss: 0.11337772011756897
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+Epoch 18: test loss 1.2132
+EPOCH: 19
+We are skipping
+We are skipping
+  batch 2 loss: 0.0554425735026598
+We are skipping
+We are skipping
+  batch 4 loss: 0.07541312277317047
+We are skipping
+We are skipping
+  batch 6 loss: 0.12028795853257179
+We are skipping
+We are skipping
+  batch 8 loss: 0.11111409217119217
+We are skipping
+We are skipping
+  batch 10 loss: 0.13582942448556423
+We are skipping
+We are skipping
+  batch 12 loss: 0.13748936355113983
+We are skipping
+We are skipping
+  batch 14 loss: 0.04490375518798828
+We are skipping
+We are skipping
+  batch 16 loss: 0.07032811641693115
+We are skipping
+We are skipping
+  batch 18 loss: 0.05504748597741127
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+Epoch 19: test loss 1.3012
+Best epoch: 10, test loss 1.0750
+We are skipping
+We are skipping
+We are skipping
+Accuracy: 0.7289156626506024
+Macro precision: 0.7453810813369637
+Macro recall: 0.7149007936507936
+Macro F1: 0.6873026864776091
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
+We are skipping
