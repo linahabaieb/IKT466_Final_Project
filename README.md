@@ -1,4 +1,4 @@
-# IKT466 Final Project – Bird species from spectrograms
+# IKT466 Final Project: Bird species from spectrograms
 
 Group 67: Aristidis Akritidis, Sara Byklum and Lina Habaieb.
 
