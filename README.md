@@ -55,6 +55,8 @@ python ResNet.py --train --top_20 --skip
 
 Without `--train`, the script evaluates the newest saved model.
 
+In order to use the saved states, replace the value of the "best_state" variable in any of the ResNet.py or resnet50.py files. Alternatively, running the model from scratch will generate a state file for the model to use. That does require retraining the model.
+
 ### MLP
 
 ```
