@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 import torch.nn.functional as F
-from torch.utils.data import DataLoader, Subset, Dataset
+from torch.utils.data import DataLoader, Dataset
 import torchvision
 from  torchvision import transforms, datasets
 import matplotlib.pyplot as plt
@@ -14,13 +14,24 @@ from datetime import datetime
 import argparse
 from tqdm import tqdm
 from glob import glob
-from sklearn.metrics import precision_score, recall_score, accuracy_score, f1_score
+from sklearn.metrics import precision_score, recall_score, accuracy_score, f1_score, confusion_matrix, ConfusionMatrixDisplay
+from pytorch_grad_cam import GradCAM
+from pytorch_grad_cam.utils.model_targets import ClassifierOutputTarget
+from pytorch_grad_cam.utils.image import show_cam_on_image
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--train", action="store_true")
-parser.add_argument("--train_top_20", action="store_true")
+parser.add_argument("--train", action="store_true", default=False)
+parser.add_argument("--top_20", action="store_true", default=False)
+parser.add_argument("--weighted", action="store_true", default=False)
+parser.add_argument("--skip", action="store_true", default=False)
+
+
 
 args = parser.parse_args()
+
+top_20 = "_top20" if args.top_20 else "_NA"
+weighted = "_weighted" if args.weighted else "_NA"
+skip = "_skip" if args.skip else "_NA"
 
 SCRIPT_PATH = os.path.abspath(os.path.dirname(__file__))
 data_dir = os.path.join(SCRIPT_PATH,"spectrograms")
@@ -29,7 +40,7 @@ dataset = datasets.ImageFolder(data_dir,transform=transforms.Compose([transforms
 
 class_sizes = Counter(dataset.targets)
 
-if args.train_top_20:
+if args.top_20:
     top_20_class_ids = {
         class_id
         for class_id, count in class_sizes.most_common(20)
@@ -132,7 +143,7 @@ class ResNet(nn.Module):
         final_channels = 512
 
         self.input_shortcut = nn.Sequential(
-            nn.Conv2d(image_channels, final_channels, kernel_size=1, stride=32, bias=False),
+            nn.Conv2d(image_channels, final_channels, kernel_size=33, stride=32, padding=16, bias=False),
             nn.BatchNorm2d(final_channels),
         )
 
@@ -166,8 +177,10 @@ class ResNet(nn.Module):
         x = self.layer2(x)
         x = self.layer3(x)
         x = self.layer4(x)
-        x = x + identity
-
+        if args.skip:
+            print("We are skipping")
+            x = x + identity
+        
         x = self.avg_pool(x)
         return torch.flatten(x, 1)  # shape: [batch_size, 512]
 
@@ -180,7 +193,7 @@ def train_epoch(model, data_loader, optimizer, loss_fn, device, batch_report=20)
     total_loss = 0
     last_loss = 0
 
-    if args.train_top_20 == True:
+    if args.top_20 == True:
         batch_report = 2
 
     for index, data in enumerate(data_loader):
@@ -207,16 +220,34 @@ def train_epoch(model, data_loader, optimizer, loss_fn, device, batch_report=20)
 if __name__ == "__main__":
     timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
 
+    # SELECT DEVICE
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    resNet34 = ResNet(Block,[3,4,6,3],3,num_classes).to(device)
     print("Using:", device)
-    if args.train == True or args.train_top_20 == True:
-        loss_fn = torch.nn.CrossEntropyLoss()
-        optimizer = torch.optim.SGD(resNet34.parameters(), lr=0.01, momentum=0.9)
+
+    # MODEL
+    resNet34 = ResNet(Block,[3,4,6,3],3,num_classes).to(device)
+    loss_over_time = []
+    loss_timestamp = []
+
+    learning_rate = 0.01
+    # TRAINING
+    if args.train == True:
+        train_label_counts = torch.bincount(
+            torch.tensor(train_labels, dtype=torch.long),
+            minlength=num_classes,
+        ).float()
+
+        class_weights = (
+            train_label_counts.sum()
+            / (num_classes * train_label_counts.clamp_min(1))
+        ).to(device) if  args.weighted else None
+
+        loss_fn = nn.CrossEntropyLoss(weight=class_weights)
+        optimizer = torch.optim.SGD(resNet34.parameters(), lr=learning_rate, momentum=0.9)
 
         current_epoch = 0
 
-        total_epochs = 5
+        total_epochs = 20
 
         best_loss = float('inf')
 
@@ -239,31 +270,34 @@ if __name__ == "__main__":
                     total_test_loss += test_loss.item()
 
             avg_test_loss = total_test_loss / len(loaded_test_data)
-
+            loss_over_time.append(avg_test_loss)
+            loss_timestamp.append(epoch)
             if avg_test_loss < best_loss:
                 best_loss = avg_test_loss
-                model_path = f"model34_{timestamp}_{current_epoch}"
+                model_path = f"model34_{timestamp}_{current_epoch}{top_20}{skip}{weighted}_{round(best_loss,5)}"
                 torch.save(resNet34.state_dict(), model_path)
+            
 
             current_epoch += 1
 
+    # LOADING STATE
     matches = glob(f"model34_*")
 
     if not matches:
         raise FileNotFoundError(f"No checkpoints found for {timestamp}")
 
-    latest_day = max(matches, key=lambda path: int(os.path.basename(path).split("_")[-3]))
-    tied_for_latest_day = [state_file for state_file in matches if int(os.path.basename(state_file).split("_")[-3]) == int(os.path.basename(latest_day).split("_")[-3])]
-    latest_time = max(tied_for_latest_day, key=lambda path: int(os.path.basename(path).split("_")[-2]))
-    tied_for_latest_time = [state_file for state_file in tied_for_latest_day if int(os.path.basename(state_file).split("_")[-2]) == int(os.path.basename(latest_time).split("_")[-2])]
-    best_state = max(tied_for_latest_time, key=lambda path: int(os.path.basename(path).split("_")[-1]))
+    latest_day = max(matches, key=lambda path: int(os.path.basename(path).split("_")[-7]))
+    tied_for_latest_day = [state_file for state_file in matches if int(os.path.basename(state_file).split("_")[-7]) == int(os.path.basename(latest_day).split("_")[-7])]
+    latest_time = max(tied_for_latest_day, key=lambda path: int(os.path.basename(path).split("_")[-6]))
+    tied_for_latest_time = [state_file for state_file in tied_for_latest_day if int(os.path.basename(state_file).split("_")[-6]) == int(os.path.basename(latest_time).split("_")[-6])]
+    best_state = max(tied_for_latest_time, key=lambda path: int(os.path.basename(path).split("_")[-5]))
 
-    #best_state = "model34_20261124_105946_4"
     print(best_state)
     state_dict = torch.load(best_state, map_location=device, weights_only=True)
     resNet34.load_state_dict(state_dict)
     resNet34.eval()
 
+    # SCORING 
     all_predictions = []
     all_targets = []
     with torch.no_grad():
@@ -279,8 +313,6 @@ if __name__ == "__main__":
     y_pred = torch.stack(all_predictions).numpy()
     labels = list(range(num_classes))
 
-    print("Validation accuracy:", accuracy_score(y_true, y_pred))
-
     top_20_classes_og_ids = {
         class_id for class_id, count in class_sizes.most_common(20)
     }
@@ -289,13 +321,21 @@ if __name__ == "__main__":
         old_to_new[old_id] for old_id in top_20_classes_og_ids if old_id in old_to_new
     }
 
+    top_20_labels = sorted(top_20_classes_new_ids)
+
     mask = np.isin(y_true,list(top_20_classes_new_ids))
+    y_true_top20 = y_true[mask]
+    y_pred_top20 =  y_pred[mask]
 
     if mask.any():
-        print("Top 20 Validation accuracy:", accuracy_score(y_true[mask], y_pred[mask]))
+        print("=============================")
+        print("Top 20 Validation accuracy:", accuracy_score(y_true_top20, y_pred_top20))
+        print("Top 20 Validation F1:", f1_score(y_true_top20, y_pred_top20, average="macro", labels=top_20_labels, zero_division=0))
+        print("Top 20 Validation Recall:", recall_score(y_true_top20, y_pred_top20, average="macro",labels=top_20_labels, zero_division=0))
     else:
         print("No class in the top 20 was in the validation examples. R.I.P")
-
+    print("=============================")
+    print("Validation accuracy:", accuracy_score(y_true, y_pred))
     print(
         "Validation macro-F1:",
         f1_score(y_true, y_pred, labels=labels, average="macro", zero_division=0),
@@ -304,10 +344,102 @@ if __name__ == "__main__":
         "Validation macro-recall:",
         recall_score(y_true, y_pred, labels=labels, average="macro", zero_division=0),
     )
-
+    print("=============================")
     per_class_recall = recall_score(
         y_true, y_pred, labels=labels, average=None, zero_division=0
     )
 
     for class_id, recall in enumerate(per_class_recall):
         print(f"ID:{class_id} {class_names[class_id]} recall: {recall:.3f}")
+
+    # GRAD CAM
+    resNet34.eval()
+
+    target_layers = [resNet34.layer4[-1].conv_layer2]
+    image, true_label = validate_data[34]
+    input_tensor = image.unsqueeze(0).to(device)
+
+    prediction = resNet34(input_tensor).argmax(dim=1).item()
+    target = int(true_label)
+
+    with GradCAM(resNet34,target_layers) as cam:
+        predictions = [ClassifierOutputTarget(prediction)]
+        targets = [ClassifierOutputTarget(target)]
+
+        grayscale_cam_pred = cam(input_tensor,predictions)
+        grayscale_cam_pred = grayscale_cam_pred[0, :]
+
+        grayscale_cam_tar = cam(input_tensor,targets)
+        grayscale_cam_tar = grayscale_cam_tar[0, :]
+
+    rgb_image = image.permute(1, 2, 0).cpu().numpy()
+    rgb_image = np.clip(rgb_image, 0, 1)
+    
+    visualization_tar = show_cam_on_image(rgb_image, grayscale_cam_tar, use_rgb=True)
+    visualization_pred = show_cam_on_image(rgb_image, grayscale_cam_pred, use_rgb=True)
+
+    plt.figure(figsize=(15, 4))
+    plt.subplot(1, 3, 1)
+    plt.imshow(rgb_image)
+    plt.title(f"Input — {class_names[target]}")
+    plt.axis("off")
+
+    plt.subplot(1, 3, 2)
+    plt.imshow(visualization_tar)
+    plt.title(f"Grad-CAM target: {class_names[target]}")
+    plt.axis("off")
+
+    plt.subplot(1, 3, 3)
+    plt.imshow(visualization_pred)
+    plt.title(f"Grad-CAM prediction: {class_names[prediction]}")
+    plt.axis("off")
+    plt.tight_layout()
+    plt.savefig(f"grad_cam_net34{top_20}{skip}{weighted}_{timestamp}.png", dpi=300, bbox_inches="tight")
+    plt.show()
+
+    # MATRIX
+    num_top_20_label = len(set(y_true_top20))
+    matrix_fig, ax = plt.subplots(figsize=(max(10, num_top_20_label * 0.6), max(8, num_top_20_label * 0.5)))
+    cm_labels = sorted(top_20_classes_new_ids)
+    other = num_classes  # Label for all other classes
+
+    y_pred_plot = np.where(np.isin(y_pred_top20, cm_labels), y_pred_top20, other)
+    plot_labels = cm_labels + [other]
+    display_names = [class_names[i] for i in cm_labels] + ["Other"]
+
+    cm = confusion_matrix(
+        y_true_top20,
+        y_pred_plot,
+        labels=plot_labels,
+        normalize="true",
+    )
+
+    disp = ConfusionMatrixDisplay(
+        confusion_matrix=cm,
+        display_labels=display_names,
+    )
+    disp.plot(
+        ax=ax,
+        cmap="Blues",
+        values_format=".2f",
+        xticks_rotation="vertical",
+        colorbar=True,
+    )
+    ax.set_title("Row-normalized confusion matrix")
+    matrix_fig.tight_layout()
+    plt.savefig(f"Top_20_matrix_net34{top_20}{skip}{weighted}_{timestamp}.png", dpi=300, bbox_inches="tight")
+    plt.show()
+
+    # Loss plot
+    if len(loss_over_time) > 0:
+        loss_fig, loss_ax = plt.subplots(figsize=(6,3))
+        loss_ax.plot(loss_timestamp,loss_over_time)
+        loss_ax.set_title(f"Test loss over time with lr={learning_rate}")
+        loss_ax.set_xlabel("Epoch")
+        loss_ax.set_ylabel("Test Loss")
+        plt.savefig(f"test_loss_plot_net34{top_20}{skip}{weighted}_{timestamp}.png", dpi=300, bbox_inches="tight")
+        plt.show()
+
+
+
+    
